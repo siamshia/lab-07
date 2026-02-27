@@ -76,5 +76,53 @@ public class MainActivityTest {
         onData(is(instanceOf(String.class))).inAdapterView(withId(R.id.city_list))
                 .atPosition(0).check(matches(withText("Edmonton")));
     }
+    // ===========================
+    // NEW 3 TESTS (Activity + Intent)
+    // ===========================
+
+    @Test
+    public void testActivitySwitch(){
+        // Add a city first
+        onView(withId(R.id.button_add)).perform(click());
+        onView(withId(R.id.editText_name)).perform(ViewActions.typeText("Edmonton"));
+        onView(withId(R.id.button_confirm)).perform(click());
+
+        // Click the city to open ShowActivity
+        onView(withText("Edmonton")).perform(click());
+
+        // Check if ShowActivity is displayed by checking a view inside it
+        onView(withId(R.id.text_city_name)).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void testCityNameConsistency(){
+        // Add a city first
+        onView(withId(R.id.button_add)).perform(click());
+        onView(withId(R.id.editText_name)).perform(ViewActions.typeText("Edmonton"));
+        onView(withId(R.id.button_confirm)).perform(click());
+
+        // Click the city to open ShowActivity
+        onView(withText("Edmonton")).perform(click());
+
+        // Check if ShowActivity shows the same city name
+        onView(withId(R.id.text_city_name)).check(matches(withText("Edmonton")));
+    }
+
+    @Test
+    public void testBackButton(){
+        // Add a city first
+        onView(withId(R.id.button_add)).perform(click());
+        onView(withId(R.id.editText_name)).perform(ViewActions.typeText("Edmonton"));
+        onView(withId(R.id.button_confirm)).perform(click());
+
+        // Click the city to open ShowActivity
+        onView(withText("Edmonton")).perform(click());
+
+        // Click back button on ShowActivity
+        onView(withId(R.id.button_back)).perform(click());
+
+        // Check we are back in MainActivity (Add City button visible)
+        onView(withId(R.id.button_add)).check(matches(isDisplayed()));
+    }
 
 }
